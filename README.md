@@ -32,5 +32,5 @@ With five years in operation, Wildflour Café has developed a solid grasp of its
 1. As a user, I want to be able to view a list of all baked goods in the bakery
 2. As a user, I want to be able to add a baked good from the list of baked goods
 3. As a user, I want to be able to view the baked good that was bought the most in a day 
-4. As a user, I want to be able to remove a baked good from the list od baked goods
+4. As a user, I want to be able to remove a baked good from the list of baked goods
 5. As a user, I want to be able to view a list of baked goods based on dietary preferences in the bakery.

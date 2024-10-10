@@ -1,10 +1,12 @@
 package model;
 
 import java.util.ArrayList;
+import java.util.List;
 
 import org.junit.jupiter.params.shadow.com.univocity.parsers.common.StringCache;
 
 // Represents a listofBakedGoods sold at a Bakery
+
 public class ListofBakedGoods {
 
     // REQUIRES : a baked good should only appear once in the list
@@ -16,7 +18,7 @@ public class ListofBakedGoods {
     }
 
     // EFFECTS ; returns list of bakedgoods in the menu
-    public ArrayList getlistofBakedGoods() {
+    public ArrayList<BakedGood> getListofBakedGoods() {
         return new ArrayList<>();
     }
 
@@ -36,10 +38,19 @@ public class ListofBakedGoods {
         return new BakedGood(null, 0);
     }
 
-     // REQUIRES :d to be either Vegan, Vegetarian, Regualar 
-     // EFFECTS : produces list of baked goods with the given specification d 
-    public ArrayList getsortedlist(String d){
+     
+     // EFFECTS : produces list of Gluten Free baked goods
+    public List getListofGlutenFree(){
         return new ArrayList<>(); 
     }
 
+     // EFFECTS : produces list of Vegan baked goods
+    public List getListofVegan(){
+        return new ArrayList<>(); 
+    }
+
+     // EFFECTS : produces list of regular(wheat based) baked goods
+     public List getListofRegular(){
+        return new ArrayList<>(); 
+     }
 }

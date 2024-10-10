@@ -1,77 +1,87 @@
 package model;
 
-//Represents a baked good having a name, dietary classification, prep-time, price(in CAD)
-
-//Daily sales volume, and cost of preparation
+/*
+ *  Represents a Baked good having a name, dietary classification, prep-time, 
+ *  price(in CAD) Daily sales volume, and cost of preparation
+*/
 
 public class BakedGood {
-    private String name; // baked good name
-    private String dietaryClassification; //
-    private int prepTime; // should i have an average preptime half an hour unless stated otherwise.
-    private int price;
-    private int dailySalesVolume; // default 0 until stated otherwise
-    private int costOfPreparation;
+    private String name; // name of Baked good
+    private String dietaryClassification; // highlights allergens containing such as Gluten
+    private int prepTime; // total time taken to prepare
+    private int price; // Price of Baked Good
+    private int dailySalesVolume; // Amount of the Baked Good sold in a day
+    private int costOfPreparation; // total cost of preparation
 
     /*
-     * REQUIRES - name has a non-zero length
-     * EFFECTS - constructs a baked good with given name, dietaryClassification and
-     * price.
-     * preptime is set at 30 minutes, dailysalesVolume at 0, costofPreparation at
+     * REQUIRES: name has a non-zero length
+     * EFFECTS: constructs a baked good with the given name, and price.
+     * preptime is set to 30 minutes, dailysalesVolume to 0, costofPreparation to
      * 20$
-     * and dietaryClassification as wheatBased.
+     * and dietaryClassification to Wheat Based.
      */
 
     public BakedGood(String name, int price) {
-        BakedGood bakedGood = null;
+        this.name = name;
+        this.price = price;
+        setDietaryClassification("Wheat Based");
+        setPrepTime(30);
+        setDailySalesVolume(0);
+        setCostOfPreparation(20);
 
     }
 
-
     public String getName() {
-        return ""; // stub
+        return this.name;
     }
 
     public String getdietaryClassification() {
-        return ""; // stub
+        return this.dietaryClassification;
     }
 
     public int getPrepTime() {
-        return 0; // stub
+        return this.prepTime;
     }
 
     public int getPrice() {
-        return 0; // stub
+        return this.price;
     }
 
     public int getDailySalesVolume() {
-        return 0; // stub
+        return this.dailySalesVolume;
     }
 
     public int getCostOfPreparation() {
-        return 0; // stub
+        return this.costOfPreparation;
     }
 
-    public String setName() {
-        return ""; // stub
+    // REQUIRES: Name has a non zero length
+    public void setName(String s) {
+        this.name = s;
     }
 
-    public String setDietaryClassification() {
-        return ""; // stub
+    // REQUIRES: Dietary Classification has a non zero length
+    public void setDietaryClassification(String c) {
+        this.dietaryClassification = c;
     }
 
-    public int setPrepTime() {
-        return 0; // stub
+    // REQUIRES: Time in minutes
+    public void setPrepTime(int t) {
+        this.prepTime = t;
     }
 
-    public int setPrice() {
-        return 0; // stub
+    // REQUIRES: Price >= 0
+    public void setPrice(int p) {
+        this.price = p;
     }
 
-    public int setDailySalesVolume() {
-        return 0; // stub
+    // REQUIRES: DailySalesVolume >= 0
+    public void setDailySalesVolume(int v) {
+        this.dailySalesVolume = v;
     }
 
-    public int setCostOfPreparation() {
-        return 0; // stub
+    // REQUIRES: costofpreparation >= 0
+    public void setCostOfPreparation(int c) {
+        this.costOfPreparation = c;
     }
 }
