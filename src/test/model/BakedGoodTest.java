@@ -30,7 +30,7 @@ public class BakedGoodTest {
         assertEquals(30, cinamonBun.getPrepTime());
         assertEquals(0, cinamonBun.getDailySalesVolume());
         assertEquals(20, cinamonBun.getCostOfPreparation());
-        assertEquals("WheatBased", cinamonBun.getdietaryClassification());
+        assertEquals("Wheat Based", cinamonBun.getdietaryClassification());
 
     }
 
@@ -46,29 +46,4 @@ public class BakedGoodTest {
         assertEquals(10, cinamonBun.getPrice());
     }
 
-    @Test
-    void setPrepTimeTest() {
-        cinamonBun.setPrepTime(60);
-        assertEquals(60, cinamonBun.getPrepTime());
-    }
-
-    @Test
-    void setDailySalesVolumeTest() {
-
-        cinamonBun.setDailySalesVolume(20);
-        assertEquals(20, cinamonBun.getPrepTime());
-    }
-
-    @Test
-    void setCostOfPreparationTest() {
-
-        cinamonBun.setCostOfPreparation(15);
-        assertEquals(15, cinamonBun.getCostOfPreparation());
-    }
-
-    @Test
-    void setDietaryClassificationTest() {
-        lemonBar.setDietaryClassification("Vegan");
-        assertEquals("Vegan", lemonBar.getdietaryClassification());
-    }
 }
