@@ -31,14 +31,11 @@ public class ListofBakedGoodsTest {
         haystack = new BakedGood("Haystack", 2);
         glutenFreePie = new BakedGood("Gluten Free Pie", 10);
         veganPie = new BakedGood("Vegan Pie", 10);
-        bakedGoods = listofBakedGoods.getListofBakedGoods();
+        bakedGoods = listofBakedGoods.getListOfBakedGoods();
         haystack.setDietaryClassification("Gluten Free");
         lemonbar.setDietaryClassification("Vegan");
+        veganPie.setDietaryClassification("Vegan");
         glutenFreePie.setDietaryClassification("Gluten Free");
-        glutenFree = listofBakedGoods.getListOfGlutenFree();
-        mostBought = listofBakedGoods.getMostBoughtBakedGood();
-        vegan = listofBakedGoods.getListOfVegan();
-        regular = listofBakedGoods.getListOfRegular();
 
     }
     // test constructor
@@ -53,6 +50,8 @@ public class ListofBakedGoodsTest {
     void getMostBoughtBakedGoodSingleBakedGoodTest() {
         cinamonBun.setDailySalesVolume(10);
         listofBakedGoods.addBakedGood(cinamonBun);
+
+        mostBought = listofBakedGoods.getMostBoughtBakedGood();
 
         assertEquals(1, mostBought.size());
         assertTrue(mostBought.contains(cinamonBun));
@@ -69,6 +68,8 @@ public class ListofBakedGoodsTest {
         listofBakedGoods.addBakedGood(cinamonBun);
         listofBakedGoods.addBakedGood(lemonbar);
 
+        mostBought = listofBakedGoods.getMostBoughtBakedGood();
+
         assertEquals(1, mostBought.size());
         assertTrue(bakedGoods.contains(lemonbar));
 
@@ -84,6 +85,9 @@ public class ListofBakedGoodsTest {
 
         listofBakedGoods.addBakedGood(latteLoaf);
         listofBakedGoods.addBakedGood(lemonbar);
+        listofBakedGoods.addBakedGood(haystack);
+
+        mostBought = listofBakedGoods.getMostBoughtBakedGood();
 
         assertEquals(2, mostBought.size());
         assertTrue(mostBought.contains(latteLoaf));
@@ -96,6 +100,8 @@ public class ListofBakedGoodsTest {
     void getListofGlutenFreeWhenSingleGlutenFreeItemExistsTest() {
 
         listofBakedGoods.addBakedGood(haystack);
+
+        glutenFree = listofBakedGoods.getListOfGlutenFree();
 
         assertEquals(1, glutenFree.size());
         assertTrue(glutenFree.contains(haystack));
@@ -112,6 +118,8 @@ public class ListofBakedGoodsTest {
         listofBakedGoods.addBakedGood(lemonbar);
         listofBakedGoods.addBakedGood(glutenFreePie);
 
+        glutenFree = listofBakedGoods.getListOfGlutenFree();
+
         assertEquals(2, glutenFree.size());
         assertTrue(glutenFree.contains(haystack));
         assertTrue(glutenFree.contains(glutenFreePie));
@@ -126,6 +134,8 @@ public class ListofBakedGoodsTest {
         listofBakedGoods.addBakedGood(cinamonBun);
         listofBakedGoods.addBakedGood(lemonbar);
 
+        glutenFree = listofBakedGoods.getListOfGlutenFree();
+
         assertEquals(0, glutenFree.size());
 
         assertEquals(2, bakedGoods.size());
@@ -135,6 +145,8 @@ public class ListofBakedGoodsTest {
     void getListOfVeganWhenSingleVeganOptionExists() {
 
         listofBakedGoods.addBakedGood(lemonbar);
+
+        vegan = listofBakedGoods.getListOfVegan();
 
         assertEquals(1, vegan.size());
         assertTrue(vegan.contains(lemonbar));
@@ -151,6 +163,8 @@ public class ListofBakedGoodsTest {
         listofBakedGoods.addBakedGood(lemonbar);
         listofBakedGoods.addBakedGood(veganPie);
 
+        vegan = listofBakedGoods.getListOfVegan();
+
         assertEquals(2, vegan.size());
         assertTrue(vegan.contains(lemonbar));
         assertTrue(vegan.contains(veganPie));
@@ -165,31 +179,37 @@ public class ListofBakedGoodsTest {
         listofBakedGoods.addBakedGood(cinamonBun);
         listofBakedGoods.addBakedGood(haystack);
 
+        vegan = listofBakedGoods.getListOfVegan();
+
         assertEquals(0, vegan.size());
 
         assertEquals(2, bakedGoods.size());
 
     }
 
-    @Test 
-    void getListOfRegularWhenSingleRegularOptionExistsTest(){
+    @Test
+    void getListOfRegularWhenSingleRegularOptionExistsTest() {
 
         listofBakedGoods.addBakedGood(cinamonBun);
 
+        regular = listofBakedGoods.getListOfRegular();
+
         assertEquals(1, regular.size());
-        assertTrue(regular.contains(cinamonBun)); 
+        assertTrue(regular.contains(cinamonBun));
 
         assertEquals(1, bakedGoods.size());
-    
+
     }
 
-    @Test 
-    void getListOfRegularWhenMultipleRegularOptionsExistsTest(){
+    @Test
+    void getListOfRegularWhenMultipleRegularOptionsExistsTest() {
 
         listofBakedGoods.addBakedGood(cinamonBun);
         listofBakedGoods.addBakedGood(haystack);
         listofBakedGoods.addBakedGood(lemonbar);
         listofBakedGoods.addBakedGood(latteLoaf);
+
+        regular = listofBakedGoods.getListOfRegular();
 
         assertEquals(2, regular.size());
         assertTrue(regular.contains(cinamonBun));
@@ -199,8 +219,10 @@ public class ListofBakedGoodsTest {
 
     }
 
-    @Test 
-    void getListOfRegularNoOptionExistsTest(){
+    @Test
+    void getListOfRegularNoOptionExistsTest() {
+        regular = listofBakedGoods.getListOfRegular();
+
         listofBakedGoods.addBakedGood(lemonbar);
         listofBakedGoods.addBakedGood(haystack);
 
@@ -208,33 +230,46 @@ public class ListofBakedGoodsTest {
 
         assertEquals(2, bakedGoods.size());
 
-
     }
 
-    @Test 
-    void addBakedGoodTestBakedGoodAlreadyThere(){
+    @Test
+    void addBakedGoodTestBakedGoodAlreadyThere() {
         listofBakedGoods.addBakedGood(lemonbar);
-        listofBakedGoods.addBakedGood(haystack); 
+        listofBakedGoods.addBakedGood(haystack);
         listofBakedGoods.addBakedGood(lemonbar);
 
         assertEquals(2, bakedGoods.size());
         assertTrue(bakedGoods.contains(lemonbar));
-        assertTrue(bakedGoods.contains(haystack)); 
-        }
+        assertTrue(bakedGoods.contains(haystack));
+    }
 
+    @Test
+    void removeBakedGoodTest() {
 
-        @Test 
-        void removeBakedGoodTest(){
-            listofBakedGoods.addBakedGood(lemonbar);
-            listofBakedGoods.addBakedGood(haystack); 
-            assertEquals(2, bakedGoods.size());
+        listofBakedGoods.addBakedGood(lemonbar);
+        listofBakedGoods.addBakedGood(haystack);
+        assertEquals(2, bakedGoods.size());
 
-            listofBakedGoods.removeBakedGood(lemonbar);
+        listofBakedGoods.removeBakedGood(lemonbar);
 
-            assertEquals(1, bakedGoods.size());
-            assertTrue(bakedGoods.contains(haystack));
+        assertEquals(1, bakedGoods.size());
+        assertTrue(bakedGoods.contains(haystack));
 
-        } 
+    }
 
+    @Test
+    void removeBakedGoodWhenBakedGoodIsNotInList() {
+
+        listofBakedGoods.addBakedGood(lemonbar);
+        listofBakedGoods.addBakedGood(haystack);
+        assertEquals(2, bakedGoods.size());
+
+        listofBakedGoods.removeBakedGood(cinamonBun);
+
+        assertEquals(2, bakedGoods.size());
+        assertTrue(bakedGoods.contains(haystack));
+        assertTrue(bakedGoods.contains(lemonbar));
+
+    }
 
 }
