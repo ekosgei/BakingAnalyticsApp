@@ -1,30 +1,21 @@
 package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
-import org.junit.platform.commons.annotation.Testable;
 
 public class BakedGoodTest {
     private BakedGood cinamonBun;
-    private BakedGood lemonBar;
-    // private BakedGood latteLoaf;
-    // private BakedGood haystack;
 
     @BeforeEach
     void runBefore() {
         cinamonBun = new BakedGood("Cinamon Bun", 6);
-        lemonBar = new BakedGood("Lemon Bar", 4);
-        // BakedGood latteLoaf = new BakedGood("Latte Loaf", 7);
-        // BakedGood haystack = new BakedGood("Haystack", 2);
-
     }
 
     // test constructor
     @Test
-    void BakedGoodTest() {
+    void bakedGoodConstructorTest() {
         assertEquals("Cinamon Bun", cinamonBun.getName());
         assertEquals(6, cinamonBun.getPrice());
         assertEquals(30, cinamonBun.getPrepTime());
