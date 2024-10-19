@@ -34,3 +34,5 @@ With five years in operation, Wildflour Café has developed a solid grasp of its
 3. As a user, I want to be able to view the baked good that was bought the most in a day 
 4. As a user, I want to be able to remove a baked good from the list of baked goods
 5. As a user, I want to be able to view a list of baked goods based on dietary preferences in the bakery.
+6. As a user, When I quit I want to be reminded to save my baking business analysis and have the option to do so or not
+7. As a user, when I start my application I want to be given the option to load my business analysis from file.
