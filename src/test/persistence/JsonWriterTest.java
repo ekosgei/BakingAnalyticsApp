@@ -1,0 +1,89 @@
+package persistence;
+
+import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.fail;
+
+import java.io.IOException;
+import java.util.ArrayList;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Test;
+
+import model.BakedGood;
+import model.ListofBakedGoods;
+
+public class JsonWriterTest extends JsonTest {
+
+    private BakedGood cinamonBun;
+    private BakedGood lemonbar;
+    private BakedGood latteLoaf;
+    private ListofBakedGoods bakedGoods;
+    private ListofBakedGoods emptyList;
+
+    @BeforeEach
+    void runBefore() {
+
+        bakedGoods = new ListofBakedGoods();
+        emptyList = new ListofBakedGoods();
+        cinamonBun = new BakedGood("Cinamon Bun", 6);
+        lemonbar = new BakedGood("Lemon Bar", 4);
+        latteLoaf = new BakedGood("Latte Loaf", 7);
+        lemonbar.setDietaryClassification("Vegan");
+        bakedGoods.addBakedGood(cinamonBun);
+        bakedGoods.addBakedGood(lemonbar);
+        bakedGoods.addBakedGood(latteLoaf);
+    }
+
+    @Test
+    void testWriterInvalidFile() {
+        try {
+            JsonWriter writer = new JsonWriter("./data/my\0illegal:fileName.json");
+            writer.open();
+            fail("IOException was expected");
+
+        } catch (IOException e) {
+            // pass
+        }
+    }
+
+    @Test
+    void testWriterEmptyWorkroom() {
+        try {
+            JsonWriter writer = new JsonWriter("data\\testWriterEmptyListOfBakedGoods.json");
+            writer.open();
+            writer.write(emptyList);
+            writer.close();
+
+            JsonReader reader = new JsonReader("data\\testWriterEmptyListOfBakedGoods.json");
+            bakedGoods = reader.read();
+            assertEquals(0, emptyList.getListOfBakedGoods().size());
+
+        } catch (IOException e) {
+            fail("Exception should not have been thrown");
+        }
+    }
+
+    @Test
+    void testWriterGeneralWorkroom() {
+        try {
+            JsonWriter writer = new JsonWriter("data\\testWriterGeneralListOfBakedGoods.json");
+            writer.open();
+            writer.write(bakedGoods);
+            writer.close();
+
+            JsonReader reader = new JsonReader("data\\testWriterGeneralListOfBakedGoods.json");
+            bakedGoods = reader.read();
+            ArrayList<BakedGood> listOfBakedGoods = bakedGoods.getListOfBakedGoods();
+            assertEquals(3, listOfBakedGoods.size());
+            checkBakedGood("Cinamon Bun", "Wheat Based", 30, 6, 0,
+                    20, listOfBakedGoods.get(0));
+            checkBakedGood("Lemon Bar", "Vegan", 30, 4, 0,
+                    20, listOfBakedGoods.get(1));
+            checkBakedGood("Latte Loaf", "Wheat Based", 30, 7, 0,
+                    20, listOfBakedGoods.get(2));
+
+        } catch (IOException e) {
+            fail("Exception should not have been thrown");
+        }
+    }
+}
