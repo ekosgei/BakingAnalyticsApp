@@ -1,6 +1,6 @@
 package persistence;
 
-import model.BakingAnalytics;
+import model.ListofBakedGoods;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
@@ -10,43 +10,42 @@ import java.util.stream.Stream;
 
 import org.json.*;
 
+// represents a reader that reads ListofBakedGoods from data stored in file
+
 public class JsonReader {
-      private String source;
 
     // EFFECTS: constructs reader to read from source file
     public JsonReader(String source) {
-       // stub
+        // stub
     }
 
-    // EFFECTS: reads Baking Analytics from file and returns it;
+    // EFFECTS: reads ListofBakedGoods from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public BakingAnalytics read() throws IOException {
+    public ListofBakedGoods read() throws IOException {
         return null;
-      // stub
+        // stub
     }
 
     // EFFECTS: reads source file as string and returns it
     private String readFile(String source) throws IOException {
-      return ""; // stub
+        return ""; // stub
     }
 
-    // EFFECTS: parses BakingAnalytics from JSON object and returns it
-    private BakingAnalytics parseWorkRoom(JSONObject jsonObject) {
-       return new BakingAnalytics(null);// stub
+    // EFFECTS: parses listofBakedGoods from JSON object and returns it
+    private ListofBakedGoods parseWorkRoom(JSONObject jsonObject) {
+        return new ListofBakedGoods();// stub
     }
 
     // MODIFIES: Baking Analytics
-    // EFFECTS: parses Lists of BakedGoods from JSON object and adds them to BakingAnalytics
-    private void addBakedGoods(BakingAnalytics b, JSONObject jsonObject) {
-      // stub
+    // EFFECTS: parses BakedGoods from JSON object and adds them to ListofBakedGoods
+    private void addBakedGoods(ListofBakedGoods b, JSONObject jsonObject) {
+        // stub
     }
 
     // MODIFIES: BakingAnalytics
-    // EFFECTS: parses ListofBakedGoods from JSON object and adds it to workroom
-    private void addThingy(BakingAnalytics wr, JSONObject jsonObject) {
-       // stub
+    // EFFECTS: parses a baked Good from JSON object and adds it to
+    // ListOfBakedofGoods
+    private void addBakedGood(ListofBakedGoods bakedGoods, JSONObject jsonObject) {
+        // stub
     }
 }
-
-
-
