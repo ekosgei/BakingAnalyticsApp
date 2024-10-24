@@ -1,5 +1,6 @@
 package persistence;
 
+import model.BakedGood;
 import model.ListofBakedGoods;
 
 import java.io.IOException;
@@ -14,38 +15,68 @@ import org.json.*;
 
 public class JsonReader {
 
+    private String source;
+
     // EFFECTS: constructs reader to read from source file
     public JsonReader(String source) {
-        // stub
+        this.source = source;
     }
 
     // EFFECTS: reads ListofBakedGoods from file and returns it;
     // throws IOException if an error occurs reading data from file
     public ListofBakedGoods read() throws IOException {
-        return null;
-        // stub
+        String jsonData = readFile(source);
+        JSONObject jsonObject = new JSONObject(jsonData);
+        return parseWorkRoom(jsonObject);
     }
 
     // EFFECTS: reads source file as string and returns it
     private String readFile(String source) throws IOException {
-        return ""; // stub
+        StringBuilder contentBuilder = new StringBuilder();
+
+        try (Stream<String> stream = Files.lines(Paths.get(source), StandardCharsets.UTF_8)) {
+            stream.forEach(s -> contentBuilder.append(s));
+        }
+
+        return contentBuilder.toString();
     }
 
     // EFFECTS: parses listofBakedGoods from JSON object and returns it
     private ListofBakedGoods parseWorkRoom(JSONObject jsonObject) {
-        return new ListofBakedGoods();// stub
+        String name = jsonObject.getString("My Bakery");
+        ListofBakedGoods bakedGoods = new ListofBakedGoods(name);
+        addBakedGoods(bakedGoods, jsonObject);
+        return bakedGoods;
     }
 
     // MODIFIES: Baking Analytics
     // EFFECTS: parses BakedGoods from JSON object and adds them to ListofBakedGoods
-    private void addBakedGoods(ListofBakedGoods b, JSONObject jsonObject) {
-        // stub
+    private void addBakedGoods(ListofBakedGoods bakedGoods, JSONObject jsonObject) {
+        JSONArray jsonArray = jsonObject.getJSONArray("List of Baked Goods");
+        for (Object json : jsonArray) {
+            JSONObject nextBakedGood = (JSONObject) json;
+            addBakedGood(bakedGoods, nextBakedGood);
+
+        }
     }
 
     // MODIFIES: BakingAnalytics
     // EFFECTS: parses a baked Good from JSON object and adds it to
     // ListOfBakedofGoods
     private void addBakedGood(ListofBakedGoods bakedGoods, JSONObject jsonObject) {
-        // stub
+        String name = jsonObject.getString("name");
+        String dietaryClass = jsonObject.getString("dietaryClass");
+        int prepTime = jsonObject.getInt("prepTime");
+        int price = jsonObject.getInt("price");
+        int dailySales = jsonObject.getInt("dailySales");
+        int costofPrep = jsonObject.getInt("costofPrep");
+        BakedGood b = new BakedGood(name,price);
+
+        bakedGoods.addBakedGood(b);
+        b.setCostOfPreparation(costofPrep);
+        b.setDailySalesVolume(dailySales);
+        b.setDietaryClassification(dietaryClass);
+        b.setPrepTime(prepTime);
+
     }
 }
