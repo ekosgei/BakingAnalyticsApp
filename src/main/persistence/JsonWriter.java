@@ -2,16 +2,23 @@ package persistence;
 
 import org.json.JSONObject;
 
+import model.BakedGood;
 import model.ListofBakedGoods;
 
 import java.io.*;
+import java.util.ArrayList;
 
 //represents a writer that writes JSON representation of ListofBakedGoods to File
 public class JsonWriter {
 
+    private static final int TAB = 4;
+    private PrintWriter writer;
+    private String destination;
+
+
     // EFFECTS: constructs writer to write to destination file
     public JsonWriter(String destination) {
-        // stub
+        this.destination = destination;
     }
 
     // MODIFIES: this
@@ -19,24 +26,26 @@ public class JsonWriter {
     // cannot
     // be opened for writing
     public void open() throws FileNotFoundException {
-        // stub
+        writer = new PrintWriter(new File(destination));
     }
 
     // MODIFIES: this
     // EFFECTS: writes JSON representation of listOfBakedGoods to file
-    public void write(ListofBakedGoods b) {
-        // stub
-    }
+    public void write(ListofBakedGoods bakedGoods) {
+        JSONObject json = bakedGoods.toJson();
+            saveToFile(json.toString(TAB));   
+        }
+    
 
     // MODIFIES: this
     // EFFECTS: closes writer
     public void close() {
-        // stub
+        writer.close();
     }
 
     // MODIFIES: this
     // EFFECTS: writes string to file
     private void saveToFile(String json) {
-        // stub
+        writer.print(json);
     }
 }
