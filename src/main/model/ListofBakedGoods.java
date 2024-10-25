@@ -143,7 +143,6 @@ public class ListofBakedGoods implements Writable {
         return json;
     }
 
-    // TODO
     // EFFECTS: returns things in this ListOfBakedGoods as a JSON array
     private JSONArray bakedGoodstoJson() {
         JSONArray jsonArray = new JSONArray();

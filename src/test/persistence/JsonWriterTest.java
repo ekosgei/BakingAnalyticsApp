@@ -1,6 +1,7 @@
 package persistence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
 import java.io.IOException;
@@ -23,15 +24,15 @@ public class JsonWriterTest extends JsonTest {
     @BeforeEach
     void runBefore() {
 
-        bakedGoods = new ListofBakedGoods();
-        emptyList = new ListofBakedGoods();
+        bakedGoods = new ListofBakedGoods("My Bakery");
+        emptyList = new ListofBakedGoods("New Bakery");
         cinamonBun = new BakedGood("Cinamon Bun", 6);
         lemonbar = new BakedGood("Lemon Bar", 4);
         latteLoaf = new BakedGood("Latte Loaf", 7);
-        lemonbar.setDietaryClassification("Vegan");
         bakedGoods.addBakedGood(cinamonBun);
         bakedGoods.addBakedGood(lemonbar);
         bakedGoods.addBakedGood(latteLoaf);
+        lemonbar.setDietaryClassification("Vegan");
     }
 
     @Test
@@ -56,6 +57,7 @@ public class JsonWriterTest extends JsonTest {
 
             JsonReader reader = new JsonReader("data\\testWriterEmptyListOfBakedGoods.json");
             bakedGoods = reader.read();
+            assertTrue("New Bakery".equals(bakedGoods.getName()));
             assertEquals(0, emptyList.getListOfBakedGoods().size());
 
         } catch (IOException e) {
@@ -73,6 +75,7 @@ public class JsonWriterTest extends JsonTest {
 
             JsonReader reader = new JsonReader("data\\testWriterGeneralListOfBakedGoods.json");
             bakedGoods = reader.read();
+            assertTrue("My Bakery".equals(bakedGoods.getName()));
             ArrayList<BakedGood> listOfBakedGoods = bakedGoods.getListOfBakedGoods();
             assertEquals(3, listOfBakedGoods.size());
             checkBakedGood("Cinamon Bun", "Wheat Based", 30, 6, 0,

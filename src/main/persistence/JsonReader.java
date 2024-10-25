@@ -71,7 +71,11 @@ public class JsonReader {
         int price = jsonObject.getInt("price");
         int dailySales = jsonObject.getInt("dailySales");
         int costofPrep = jsonObject.getInt("costofPrep");
+<<<<<<< HEAD
         BakedGood b = new BakedGood(name, price);
+=======
+        BakedGood b = new BakedGood(name,price);
+>>>>>>> e6d3816c26f76a6da952efd0dc6e95e6afe5b8bb
 
         bakedGoods.addBakedGood(b);
         b.setCostOfPreparation(costofPrep);

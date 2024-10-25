@@ -1,14 +1,14 @@
 package persistence;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 import static org.junit.jupiter.api.Assertions.fail;
 
-import persistence.JsonReader;
 
 import java.io.IOException;
 import java.util.ArrayList;
 
-import org.junit.jupiter.api.BeforeEach;
+
 import org.junit.jupiter.api.Test;
 
 import model.BakedGood;
@@ -34,6 +34,7 @@ public class JsonReaderTest extends JsonTest {
         JsonReader reader = new JsonReader("data\\testReaderEmptyFile.json");
         try {
             ListofBakedGoods bakedGoods = reader.read();
+            assertTrue("New Bakery".equals(bakedGoods.getName()));
             assertEquals(0, bakedGoods.getListOfBakedGoods().size());
 
         } catch (IOException e) {
@@ -41,12 +42,14 @@ public class JsonReaderTest extends JsonTest {
         }
     }
 
+
     @Test
     void testReaderGeneralWorkRoom() {
         JsonReader reader = new JsonReader("data\\testReaderGeneralListOfBakedGoods.json");
 
         try {
             ListofBakedGoods bakedGoods = reader.read();
+            assertTrue("My Bakery".equals(bakedGoods.getName()));
             assertEquals(3, bakedGoods.getListOfBakedGoods().size());
             ArrayList<BakedGood> listOfBakedGoods = bakedGoods.getListOfBakedGoods();
             assertEquals(3, listOfBakedGoods.size());

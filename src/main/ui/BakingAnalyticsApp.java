@@ -1,10 +1,14 @@
 package ui;
 
+import java.io.FileNotFoundException;
+import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
 import model.BakedGood;
 import model.ListofBakedGoods;
+import persistence.JsonReader;
+import persistence.JsonWriter;
 
 // Baking Analytics application
 /* Found inspiration for this class from the following repositories 
@@ -14,6 +18,7 @@ import model.ListofBakedGoods;
  */
 public class BakingAnalyticsApp {
 
+    private static final String JSON_STORE = "data\\BakingAnalytics.json";
     private ListofBakedGoods menu;
     private ArrayList<BakedGood> glutenFreeOptions;
     private ArrayList<BakedGood> regularOptions;
@@ -22,10 +27,12 @@ public class BakingAnalyticsApp {
     private BakedGood bakedGood;
     private ArrayList<BakedGood> mostBought;
     private Scanner input;
+    private JsonReader jsonReader;
+    private JsonWriter jsonWriter;
 
     // EFFECTS: runs the teller application
 
-    public BakingAnalyticsApp() {
+    public BakingAnalyticsApp() throws FileNotFoundException {
         boolean keepGoing = true;
         String command = null;
 
@@ -38,6 +45,13 @@ public class BakingAnalyticsApp {
             command = command.toLowerCase();
 
             if (command.equals("q")) {
+                System.out.println("Do you wish to save your work?(yes / no)");
+                String name = this.input.next();
+
+                if (name.equals("yes")) {
+                    saveWork();
+                }
+
                 keepGoing = false;
             } else {
                 processCommand(command);
@@ -69,21 +83,47 @@ public class BakingAnalyticsApp {
             modifyDietaryClassification();
         } else if (command.equals("s")) {
             setDailySalesVolume();
+        } else if (command.equals("sv")) {
+            saveWork();
+        } else if (command.equals("l")) {
+            loadWork();
         } else {
             System.out.println("Selection not valid...");
+        }
+    }
+
+    private void saveWork() {
+        try {
+            jsonWriter.open();
+            jsonWriter.write(menu);
+            jsonWriter.close();
+            System.out.println("Saved " + menu.getName() + " to " + JSON_STORE);
+        } catch (FileNotFoundException e) {
+            System.out.println("Unable to write to file: " + JSON_STORE);
+        }
+    }
+
+    private void loadWork() {
+        try {
+            menu = jsonReader.read();
+            System.out.println("Loaded " + menu.getName() + " from " + JSON_STORE);
+        } catch (IOException e) {
+            System.out.println("Unable to read from file: " + JSON_STORE);
         }
     }
 
     // MODIFIES: this
     // EFFECTS: initializes accounts
     private void init() {
-        menu = new ListofBakedGoods();
+        menu = new ListofBakedGoods("My Bakery");
         glutenFreeOptions = new ArrayList<>();
         veganOptions = new ArrayList<>();
         regularOptions = new ArrayList<>();
         mostBought = new ArrayList<>();
         input = new Scanner(System.in);
         input.useDelimiter("\r?\n|\r");
+        jsonWriter = new JsonWriter(JSON_STORE);
+        jsonReader = new JsonReader(JSON_STORE);
 
     }
 
@@ -100,8 +140,9 @@ public class BakingAnalyticsApp {
         System.out.println("\td -> set dietary classification");
         System.out.println("\ts -> set daily sales volume");
         System.out.println("\tq -> quit");
+        System.out.println("\tsv -> save work room to file");
+        System.out.println("\tl -> load work room from file");
     }
-
 
     /*
      * REQUIRES: baked goos name should be more that one string long,
@@ -130,7 +171,6 @@ public class BakingAnalyticsApp {
         }
     }
 
-
     /*
      * EFFECTS: removes given baked good from list of baked goods
      * 
@@ -157,8 +197,6 @@ public class BakingAnalyticsApp {
         }
     }
 
-    
-
     /*
      * EFFECTS; produces most bought items bought in a day
      * 
@@ -171,7 +209,6 @@ public class BakingAnalyticsApp {
         }
     }
 
-    
     // EFFECTS: prints lists of bakedGoods(name and price)
 
     private void doMenu() {
@@ -182,7 +219,6 @@ public class BakingAnalyticsApp {
 
     }
 
-    
     // EFFECTS: prints lists of vegan options
     private void doVeganOptions() {
         veganOptions = menu.getListOfVegan();
