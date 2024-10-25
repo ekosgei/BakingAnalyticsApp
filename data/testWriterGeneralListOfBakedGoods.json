@@ -1,0 +1,29 @@
+{
+    "My Bakery": "My Bakery",
+    "List of Baked Goods": [
+        {
+            "price": 6,
+            "dietaryClass": "Wheat Based",
+            "dailySales": 0,
+            "name": "Cinamon Bun",
+            "costofPrep": 20,
+            "prepTime": 30
+        },
+        {
+            "price": 4,
+            "dietaryClass": "Vegan",
+            "dailySales": 0,
+            "name": "Lemon Bar",
+            "costofPrep": 20,
+            "prepTime": 30
+        },
+        {
+            "price": 7,
+            "dietaryClass": "Wheat Based",
+            "dailySales": 0,
+            "name": "Latte Loaf",
+            "costofPrep": 20,
+            "prepTime": 30
+        }
+    ]
+}
