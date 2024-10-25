@@ -2,13 +2,14 @@ package persistence;
 
 import org.json.JSONObject;
 
-import model.BakedGood;
+
 import model.ListofBakedGoods;
 
 import java.io.*;
-import java.util.ArrayList;
+
 
 //represents a writer that writes JSON representation of ListofBakedGoods to File
+//inspired by https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git 
 public class JsonWriter {
 
     private static final int TAB = 4;
@@ -33,8 +34,8 @@ public class JsonWriter {
     // EFFECTS: writes JSON representation of listOfBakedGoods to file
     public void write(ListofBakedGoods bakedGoods) {
         JSONObject json = bakedGoods.toJson();
-            saveToFile(json.toString(TAB));   
-        }
+        saveToFile(json.toString(TAB));   
+    }
     
 
     // MODIFIES: this

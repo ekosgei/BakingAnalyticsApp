@@ -12,6 +12,7 @@ import java.util.stream.Stream;
 import org.json.*;
 
 // represents a reader that reads ListofBakedGoods from data stored in file
+// inspired by https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
 
 public class JsonReader {
 
@@ -70,7 +71,7 @@ public class JsonReader {
         int price = jsonObject.getInt("price");
         int dailySales = jsonObject.getInt("dailySales");
         int costofPrep = jsonObject.getInt("costofPrep");
-        BakedGood b = new BakedGood(name,price);
+        BakedGood b = new BakedGood(name, price);
 
         bakedGoods.addBakedGood(b);
         b.setCostOfPreparation(costofPrep);
