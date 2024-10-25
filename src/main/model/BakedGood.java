@@ -1,11 +1,15 @@
 package model;
 
+import org.json.JSONObject;
+
+import persistence.Writable;
+
 /*
  *  Represents a Baked good having a name, dietary classification, prep-time, 
  *  price(in CAD) Daily sales volume, and cost of preparation
 */
 
-public class BakedGood {
+public class BakedGood implements Writable{
     private String name; // name of Baked good
     private String dietaryClassification; // highlights allergens containing such as Gluten
     private int prepTime; // total time taken to prepare
@@ -84,4 +88,17 @@ public class BakedGood {
     public void setCostOfPreparation(int c) {
         this.costOfPreparation = c;
     }
+
+// EFFECRS : Changes Baked Good to Json Object
+@Override
+public JSONObject toJson() {
+    JSONObject json = new JSONObject();
+    json.put("name", name);
+    json.put("dietaryClass", dietaryClassification);
+    json.put("prepTime", prepTime);
+    json.put("price", price);
+     json.put("dailySales", dailySalesVolume);
+    json.put("costofPrep", costOfPreparation);
+     return json;
+}
 }

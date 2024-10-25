@@ -2,25 +2,37 @@ package model;
 
 import java.util.ArrayList;
 
+import org.json.JSONArray;
+import org.json.JSONObject;
+
+import persistence.Writable;
+
+//import persistence.Writable;
+
 // Represents a listofBakedGoods sold at a Bakery
 
-public class ListofBakedGoods {
+public class ListofBakedGoods implements Writable {
 
     private ArrayList<BakedGood> listOfBakedGoods;
-    private ArrayList<BakedGood> vegan;
+    private String name;
 
     /*
      * REQUIRES:
      * EFFECTS: Constructs an empty arraylist(no baked goods in the list)
      * 
      */
-    public ListofBakedGoods() {
+    public ListofBakedGoods(String name) {
+        this.name = name;
         listOfBakedGoods = new ArrayList<>();
     }
 
     // EFFECTS ; returns list of bakedgoods in the menu
     public ArrayList<BakedGood> getListOfBakedGoods() {
         return listOfBakedGoods;
+    }
+
+    public String getName() {
+        return this.name;
     }
 
     /*
@@ -96,8 +108,7 @@ public class ListofBakedGoods {
 
     // EFFECTS : produces list of Vegan baked goods
     public ArrayList<BakedGood> getListOfVegan() {
-
-        vegan = new ArrayList<BakedGood>();
+        ArrayList<BakedGood> vegan = new ArrayList<BakedGood>();
 
         for (BakedGood bakedGood : listOfBakedGoods) {
 
@@ -124,4 +135,25 @@ public class ListofBakedGoods {
         return regular;
     }
 
+    @Override
+    public JSONObject toJson() {
+        JSONObject json = new JSONObject();
+        json.put("My Bakery", name);
+        json.put("List of Baked Goods", bakedGoodstoJson());
+        return json;
+    }
+
+    // TODO
+    // EFFECTS: returns things in this ListOfBakedGoods as a JSON array
+    private JSONArray bakedGoodstoJson() {
+        JSONArray jsonArray = new JSONArray();
+
+        for (BakedGood bakedGood : listOfBakedGoods) {
+            jsonArray.put(bakedGood.toJson());
+        }
+
+        return jsonArray;
+       
+
+    }
 }
