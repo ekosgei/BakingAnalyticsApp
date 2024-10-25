@@ -24,7 +24,7 @@ public class ListofBakedGoodsTest {
 
     @BeforeEach
     void runBefore() {
-        listofBakedGoods = new ListofBakedGoods();
+        listofBakedGoods = new ListofBakedGoods("My Bakery");
         cinamonBun = new BakedGood("Cinamon Bun", 6);
         lemonbar = new BakedGood("Lemon Bar", 4);
         latteLoaf = new BakedGood("Latte Loaf", 7);
