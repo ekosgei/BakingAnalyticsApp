@@ -5,6 +5,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Scanner;
 
+import exception.NegativeNumberException;
 import model.BakedGood;
 import model.ListofBakedGoods;
 import persistence.JsonReader;
@@ -32,7 +33,7 @@ public class BakingAnalyticsApp {
 
     // EFFECTS: runs the teller application
 
-    public BakingAnalyticsApp() throws FileNotFoundException {
+    public BakingAnalyticsApp() throws FileNotFoundException, NegativeNumberException {
         boolean keepGoing = true;
         String command = null;
 
@@ -64,7 +65,7 @@ public class BakingAnalyticsApp {
     // MODIFIES: this
     // EFFECTS: processes user's command
 
-    private void processCommand(String command) {
+    private void processCommand(String command) throws NegativeNumberException {
         if (command.equals("a")) {
             doAddBakedGood();
         } else if (command.equals("r")) {
@@ -103,7 +104,7 @@ public class BakingAnalyticsApp {
         }
     }
 
-    private void loadWork() {
+    private void loadWork() throws NegativeNumberException {
         try {
             menu = jsonReader.read();
             System.out.println("Loaded " + menu.getName() + " from " + JSON_STORE);
@@ -294,9 +295,15 @@ public class BakingAnalyticsApp {
                 System.out.println("\nPlease enter the Number of Sales of " + name + " today:");
                 int dailySalesVolume = this.input.nextInt();
 
-                bakedGoodToSetDailySales.setDailySalesVolume(dailySalesVolume);
-                System.out.println("\n Daily Sales Volume for " + name + " has been set to " + dailySalesVolume);
-                return;
+                try {
+                    bakedGoodToSetDailySales.setDailySalesVolume(dailySalesVolume);
+                    System.out.println("\n Daily Sales Volume for " + name + " has been set to " + dailySalesVolume);
+                    return;
+                } catch (NegativeNumberException e) {
+                  System.out.println("Daily Sales cannot be less than 0");
+                  return;
+                }
+               
             }
         }
         System.out.println("\n No baked Good with the name " + name + " found");

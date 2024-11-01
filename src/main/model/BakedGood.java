@@ -2,6 +2,7 @@ package model;
 
 import org.json.JSONObject;
 
+import exception.NegativeNumberException;
 import persistence.Writable;
 
 /*
@@ -28,10 +29,10 @@ public class BakedGood implements Writable {
     public BakedGood(String name, Double price) {
         this.name = name;
         this.price = price;
-        setDietaryClassification("Wheat Based");
-        setPrepTime(30);
-        setDailySalesVolume(0);
-        setCostOfPreparation(20);
+        dietaryClassification = "Wheat Based";
+        prepTime = 30;
+        dailySalesVolume = 0;
+        costOfPreparation = 0;
 
     }
 
@@ -80,8 +81,10 @@ public class BakedGood implements Writable {
     }
 
     // REQUIRES: DailySalesVolume >= 0
-    public void setDailySalesVolume(int v) {
-        this.dailySalesVolume = v;
+    public void setDailySalesVolume(int v) throws NegativeNumberException {
+      if(v < 0 ){
+        throw new NegativeNumberException();
+      }  this.dailySalesVolume = v;
     }
 
     // REQUIRES: costofpreparation >= 0

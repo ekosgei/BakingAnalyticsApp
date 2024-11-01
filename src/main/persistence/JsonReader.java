@@ -11,6 +11,8 @@ import java.util.stream.Stream;
 
 import org.json.*;
 
+import exception.NegativeNumberException;
+
 // represents a reader that reads ListofBakedGoods from data stored in file
 // inspired by https://github.students.cs.ubc.ca/CPSC210/JsonSerializationDemo.git
 
@@ -25,7 +27,7 @@ public class JsonReader {
 
     // EFFECTS: reads ListofBakedGoods from file and returns it;
     // throws IOException if an error occurs reading data from file
-    public ListofBakedGoods read() throws IOException {
+    public ListofBakedGoods read() throws IOException, NegativeNumberException {
         String jsonData = readFile(source);
         JSONObject jsonObject = new JSONObject(jsonData);
         return parseWorkRoom(jsonObject);
@@ -43,7 +45,7 @@ public class JsonReader {
     }
 
     // EFFECTS: parses listofBakedGoods from JSON object and returns it
-    private ListofBakedGoods parseWorkRoom(JSONObject jsonObject) {
+    private ListofBakedGoods parseWorkRoom(JSONObject jsonObject) throws NegativeNumberException {
         String name = jsonObject.getString("My Bakery");
         ListofBakedGoods bakedGoods = new ListofBakedGoods(name);
         addBakedGoods(bakedGoods, jsonObject);
@@ -52,7 +54,7 @@ public class JsonReader {
 
     // MODIFIES: Baking Analytics
     // EFFECTS: parses BakedGoods from JSON object and adds them to ListofBakedGoods
-    private void addBakedGoods(ListofBakedGoods bakedGoods, JSONObject jsonObject) {
+    private void addBakedGoods(ListofBakedGoods bakedGoods, JSONObject jsonObject) throws NegativeNumberException {
         JSONArray jsonArray = jsonObject.getJSONArray("List of Baked Goods");
         for (Object json : jsonArray) {
             JSONObject nextBakedGood = (JSONObject) json;
@@ -64,7 +66,7 @@ public class JsonReader {
     // MODIFIES: BakingAnalytics
     // EFFECTS: parses a baked Good from JSON object and adds it to
     // ListOfBakedofGoods
-    private void addBakedGood(ListofBakedGoods bakedGoods, JSONObject jsonObject) {
+    private void addBakedGood(ListofBakedGoods bakedGoods, JSONObject jsonObject) throws NegativeNumberException {
         String name = jsonObject.getString("name");
         String dietaryClass = jsonObject.getString("dietaryClass");
         int prepTime = jsonObject.getInt("prepTime");

@@ -2,11 +2,14 @@ package model;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
+import static org.junit.jupiter.api.Assertions.fail;
 
 import java.util.ArrayList;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import exception.NegativeNumberException;
 
 public class ListofBakedGoodsTest {
     private ListofBakedGoods listofBakedGoods;
@@ -48,39 +51,50 @@ public class ListofBakedGoodsTest {
 
     @Test
     void getMostBoughtBakedGoodSingleBakedGoodTest() {
-        cinamonBun.setDailySalesVolume(10);
-        listofBakedGoods.addBakedGood(cinamonBun);
+        try {
+            cinamonBun.setDailySalesVolume(10);
+            listofBakedGoods.addBakedGood(cinamonBun);
 
-        mostBought = listofBakedGoods.getMostBoughtBakedGood();
+         mostBought = listofBakedGoods.getMostBoughtBakedGood();
 
         assertEquals(1, mostBought.size());
         assertTrue(mostBought.contains(cinamonBun));
 
         assertEquals(1, bakedGoods.size());
+        } catch (NegativeNumberException e) {
+          fail("Negative Exception Not Expected!!");
+        }
+        
 
     }
 
     @Test
     void getMostBoughtBakedGoodWithDifferentSalesCountTest() {
-        cinamonBun.setDailySalesVolume(10);
-        lemonbar.setDailySalesVolume(15);
+        try {
+            cinamonBun.setDailySalesVolume(10);
+            lemonbar.setDailySalesVolume(15);
 
-        listofBakedGoods.addBakedGood(cinamonBun);
-        listofBakedGoods.addBakedGood(lemonbar);
-
-        mostBought = listofBakedGoods.getMostBoughtBakedGood();
-
-        assertEquals(1, mostBought.size());
-        assertTrue(bakedGoods.contains(lemonbar));
-
-        assertEquals(2, bakedGoods.size());
-
+            listofBakedGoods.addBakedGood(cinamonBun);
+            listofBakedGoods.addBakedGood(lemonbar);
+    
+            mostBought = listofBakedGoods.getMostBoughtBakedGood();
+    
+            assertEquals(1, mostBought.size());
+            assertTrue(bakedGoods.contains(lemonbar));
+    
+            assertEquals(2, bakedGoods.size());
+    
+        } catch (NegativeNumberException e) {
+            fail("Negative Exception Not Expected!!");
+        }
+       
     }
 
     @Test
     void getMostBoughtBakedGoodWithSameCountTest() {
-        latteLoaf.setDailySalesVolume(4);
-        lemonbar.setDailySalesVolume(4);
+        try {
+            latteLoaf.setDailySalesVolume(4);
+            lemonbar.setDailySalesVolume(4);
         haystack.setDailySalesVolume(3);
 
         listofBakedGoods.addBakedGood(latteLoaf);
@@ -94,6 +108,10 @@ public class ListofBakedGoodsTest {
         assertTrue(mostBought.contains(lemonbar));
 
         assertEquals(3, bakedGoods.size());
+        } catch (NegativeNumberException e) {
+            fail("Negative Exception Not Expected!!"); 
+        }
+        
     }
 
     @Test

@@ -11,6 +11,7 @@ import java.util.ArrayList;
 
 import org.junit.jupiter.api.Test;
 
+import exception.NegativeNumberException;
 import model.BakedGood;
 import model.ListofBakedGoods;
 
@@ -25,6 +26,8 @@ public class JsonReaderTest extends JsonTest {
 
         } catch (IOException e) {
             // expected
+        } catch (NegativeNumberException e) {
+            fail("Negative Exception Not Expected!"); 
         }
 
     }
@@ -39,6 +42,8 @@ public class JsonReaderTest extends JsonTest {
 
         } catch (IOException e) {
             fail("Could't read from file");
+        } catch (NegativeNumberException e) {
+            fail("Negative Exception Not Expected!"); 
         }
     }
 
@@ -62,6 +67,8 @@ public class JsonReaderTest extends JsonTest {
 
         } catch (IOException e) {
             fail("Couldn't read from file");
+        } catch (NegativeNumberException e) {
+            fail("Negative Exception Not Expected!"); 
         }
 
     }
