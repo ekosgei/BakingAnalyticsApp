@@ -26,9 +26,9 @@ public class JsonWriterTest extends JsonTest {
 
         bakedGoods = new ListofBakedGoods("My Bakery");
         emptyList = new ListofBakedGoods("New Bakery");
-        cinamonBun = new BakedGood("Cinamon Bun", 6);
-        lemonbar = new BakedGood("Lemon Bar", 4);
-        latteLoaf = new BakedGood("Latte Loaf", 7);
+        cinamonBun = new BakedGood("Cinamon Bun", 6.00);
+        lemonbar = new BakedGood("Lemon Bar", 4.00);
+        latteLoaf = new BakedGood("Latte Loaf", 7.00);
         bakedGoods.addBakedGood(cinamonBun);
         bakedGoods.addBakedGood(lemonbar);
         bakedGoods.addBakedGood(latteLoaf);

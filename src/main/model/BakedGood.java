@@ -13,9 +13,9 @@ public class BakedGood implements Writable {
     private String name; // name of Baked good
     private String dietaryClassification; // highlights allergens containing such as Gluten
     private int prepTime; // total time taken to prepare
-    private int price; // Price of Baked Good
+    private double price; // Price of Baked Good
     private int dailySalesVolume; // Amount of the Baked Good sold in a day
-    private int costOfPreparation; // total cost of preparation
+    private double costOfPreparation; // total cost of preparation
 
     /*
      * REQUIRES: name has a non-zero length
@@ -25,7 +25,7 @@ public class BakedGood implements Writable {
      * and dietaryClassification to Wheat Based.
      */
 
-    public BakedGood(String name, int price) {
+    public BakedGood(String name, Double price) {
         this.name = name;
         this.price = price;
         setDietaryClassification("Wheat Based");
@@ -47,7 +47,7 @@ public class BakedGood implements Writable {
         return this.prepTime;
     }
 
-    public int getPrice() {
+    public double getPrice() {
         return this.price;
     }
 
@@ -55,7 +55,7 @@ public class BakedGood implements Writable {
         return this.dailySalesVolume;
     }
 
-    public int getCostOfPreparation() {
+    public double getCostOfPreparation() {
         return this.costOfPreparation;
     }
 
@@ -75,7 +75,7 @@ public class BakedGood implements Writable {
     }
 
     // REQUIRES: Price >= 0
-    public void setPrice(int p) {
+    public void setPrice(Double p) {
         this.price = p;
     }
 

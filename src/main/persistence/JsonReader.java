@@ -68,7 +68,7 @@ public class JsonReader {
         String name = jsonObject.getString("name");
         String dietaryClass = jsonObject.getString("dietaryClass");
         int prepTime = jsonObject.getInt("prepTime");
-        int price = jsonObject.getInt("price");
+        Double price = jsonObject.getDouble("price");
         int dailySales = jsonObject.getInt("dailySales");
         int costofPrep = jsonObject.getInt("costofPrep");
 

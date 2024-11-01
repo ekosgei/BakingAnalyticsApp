@@ -10,7 +10,7 @@ public class BakedGoodTest {
 
     @BeforeEach
     void runBefore() {
-        cinamonBun = new BakedGood("Cinamon Bun", 6);
+        cinamonBun = new BakedGood("Cinamon Bun", 6.00);
     }
 
     // test constructor
@@ -33,7 +33,7 @@ public class BakedGoodTest {
 
     @Test
     void setPriceTest() {
-        cinamonBun.setPrice(10);
+        cinamonBun.setPrice(10.00);
         assertEquals(10, cinamonBun.getPrice());
     }
 

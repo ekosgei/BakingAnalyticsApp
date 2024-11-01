@@ -25,12 +25,12 @@ public class ListofBakedGoodsTest {
     @BeforeEach
     void runBefore() {
         listofBakedGoods = new ListofBakedGoods("My Bakery");
-        cinamonBun = new BakedGood("Cinamon Bun", 6);
-        lemonbar = new BakedGood("Lemon Bar", 4);
-        latteLoaf = new BakedGood("Latte Loaf", 7);
-        haystack = new BakedGood("Haystack", 2);
-        glutenFreePie = new BakedGood("Gluten Free Pie", 10);
-        veganPie = new BakedGood("Vegan Pie", 10);
+        cinamonBun = new BakedGood("Cinamon Bun", 6.00);
+        lemonbar = new BakedGood("Lemon Bar", 4.00);
+        latteLoaf = new BakedGood("Latte Loaf", 7.00);
+        haystack = new BakedGood("Haystack", 2.00);
+        glutenFreePie = new BakedGood("Gluten Free Pie", 10.00);
+        veganPie = new BakedGood("Vegan Pie", 10.00);
         bakedGoods = listofBakedGoods.getListOfBakedGoods();
         haystack.setDietaryClassification("Gluten Free");
         lemonbar.setDietaryClassification("Vegan");

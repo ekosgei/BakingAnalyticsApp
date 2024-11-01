@@ -159,7 +159,7 @@ public class BakingAnalyticsApp {
         }
 
         System.out.println("\nPlease enter the price of baked good:");
-        int price = this.input.nextInt();
+        double price = this.input.nextDouble();
 
         if (price < 0) {
             System.out.println("Price cannot be a negative number");
