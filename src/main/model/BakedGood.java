@@ -32,7 +32,7 @@ public class BakedGood implements Writable {
         dietaryClassification = "Wheat Based";
         prepTime = 30;
         dailySalesVolume = 0;
-        costOfPreparation = 0;
+        costOfPreparation = 20;
 
     }
 

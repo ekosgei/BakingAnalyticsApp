@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
+import exception.NegativeNumberException;
 import model.BakedGood;
 import model.ListofBakedGoods;
 
@@ -62,6 +63,8 @@ public class JsonWriterTest extends JsonTest {
 
         } catch (IOException e) {
             fail("Exception should not have been thrown");
+        } catch (NegativeNumberException e) {
+            fail("Negative Exception Not Expected!!"); 
         }
     }
 
@@ -87,6 +90,8 @@ public class JsonWriterTest extends JsonTest {
 
         } catch (IOException e) {
             fail("Exception should not have been thrown");
+        } catch (NegativeNumberException e) {
+            fail("Negative Exception Not Expected!!"); 
         }
     }
 }

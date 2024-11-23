@@ -1,11 +1,21 @@
 {
     "My Bakery": "My Bakery",
-    "List of Baked Goods": [{
-        "price": 12,
-        "dietaryClass": "Wheat Based",
-        "dailySales": 0,
-        "name": "Bread",
-        "costofPrep": 20,
-        "prepTime": 30
-    }]
+    "List of Baked Goods": [
+        {
+            "price": 10,
+            "dietaryClass": "Wheat Based",
+            "dailySales": 4,
+            "name": "Bun",
+            "costofPrep": 20,
+            "prepTime": 30
+        },
+        {
+            "price": 15,
+            "dietaryClass": "Gluten Free",
+            "dailySales": 0,
+            "name": "Bread",
+            "costofPrep": 20,
+            "prepTime": 30
+        }
+    ]
 }

@@ -1,9 +1,12 @@
 package model;
 
+import static org.junit.Assert.fail;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+
+import exception.NegativeNumberException;
 
 public class BakedGoodTest {
     private BakedGood cinamonBun;
@@ -35,6 +38,29 @@ public class BakedGoodTest {
     void setPriceTest() {
         cinamonBun.setPrice(10.00);
         assertEquals(10, cinamonBun.getPrice());
+    }
+
+    @Test
+    void testSetDailySalesVolume() {
+        try {
+            cinamonBun.setDailySalesVolume(5);
+        } catch (NegativeNumberException e) {
+            fail("Integer was positive!");
+        }
+        assertEquals(5, cinamonBun.getDailySalesVolume());
+    }
+
+    @Test
+    void testSetDailySalesVolumeNegativeNum() {
+        try {
+            cinamonBun.setDailySalesVolume(-2);
+            fail("Exception not thrown!");
+        } catch (NegativeNumberException e) {
+            // expected
+
+        }
+        assertEquals(0, cinamonBun.getDailySalesVolume());
+
     }
 
 }

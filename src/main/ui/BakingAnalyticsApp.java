@@ -12,6 +12,8 @@ import persistence.JsonReader;
 import persistence.JsonWriter;
 
 // Baking Analytics application
+// Constructor sets up button panel, key pad and visual Baking Analytics Window.
+
 /* Found inspiration for this class from the following repositories 
  * https://github.students.cs.ubc.ca/CPSC210/TellerApp and the FlashCard ReviewerApp from 
  * Lab 4.2
@@ -31,7 +33,7 @@ public class BakingAnalyticsApp {
     private JsonReader jsonReader;
     private JsonWriter jsonWriter;
 
-    // EFFECTS: runs the teller application
+    // EFFECTS: runs the application
 
     public BakingAnalyticsApp() throws FileNotFoundException, NegativeNumberException {
         boolean keepGoing = true;
@@ -300,10 +302,10 @@ public class BakingAnalyticsApp {
                     System.out.println("\n Daily Sales Volume for " + name + " has been set to " + dailySalesVolume);
                     return;
                 } catch (NegativeNumberException e) {
-                  System.out.println("Daily Sales cannot be less than 0");
-                  return;
+                    System.out.println("Daily Sales cannot be less than 0");
+                    return;
                 }
-               
+
             }
         }
         System.out.println("\n No baked Good with the name " + name + " found");
