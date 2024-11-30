@@ -82,9 +82,10 @@ public class BakedGood implements Writable {
 
     // REQUIRES: DailySalesVolume >= 0
     public void setDailySalesVolume(int v) throws NegativeNumberException {
-      if(v < 0 ){
-        throw new NegativeNumberException();
-      }  this.dailySalesVolume = v;
+        if (v < 0) {
+            throw new NegativeNumberException();
+        }
+        this.dailySalesVolume = v;
     }
 
     // REQUIRES: costofpreparation >= 0

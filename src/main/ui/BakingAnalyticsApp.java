@@ -3,312 +3,706 @@ package ui;
 import java.io.FileNotFoundException;
 import java.io.IOException;
 import java.util.ArrayList;
-import java.util.Scanner;
+
+import javax.swing.AbstractAction;
+import javax.swing.ImageIcon;
+import javax.swing.JButton;
+import javax.swing.JFrame;
+import javax.swing.JInternalFrame;
+import javax.swing.JMenu;
+import javax.swing.JMenuBar;
+import javax.swing.JMenuItem;
+import javax.swing.JOptionPane;
+import javax.swing.JPanel;
+import javax.swing.KeyStroke;
+import javax.swing.UIManager;
+import javax.swing.UIManager.LookAndFeelInfo;
 
 import exception.NegativeNumberException;
 import model.BakedGood;
+import model.Event;
+import model.EventLog;
 import model.ListofBakedGoods;
 import persistence.JsonReader;
 import persistence.JsonWriter;
 
-// Baking Analytics application
-// Constructor sets up button panel, key pad and visual Baking Analytics Window.
+import java.awt.BorderLayout;
+import java.awt.Color;
+import java.awt.FlowLayout;
+import java.awt.event.ActionEvent;
+import java.awt.event.WindowAdapter;
+import java.awt.event.WindowEvent;
 
-/* Found inspiration for this class from the following repositories 
- * https://github.students.cs.ubc.ca/CPSC210/TellerApp and the FlashCard ReviewerApp from 
- * Lab 4.2
+/*
+ * Runs and Displays Baking Analytics application
+   
+ * /* Found inspiration for this class from the following repositories 
+ * https://github.students.cs.ubc.ca/CPSC210/AlarmSystem.git
+ * https://github.students.cs.ubc.ca/CPSC210/SimpleDrawingPlayer-Starter.git 
+ * 
  * 
  */
-public class BakingAnalyticsApp {
+
+public class BakingAnalyticsApp extends JFrame {
 
     private static final String JSON_STORE = "data\\BakingAnalytics.json";
-    private ListofBakedGoods menu;
-    private ArrayList<BakedGood> glutenFreeOptions;
-    private ArrayList<BakedGood> regularOptions;
-    private ArrayList<BakedGood> veganOptions;
-    private ArrayList<BakedGood> bakedGoods;
+    private static final int WIDTH = 800;
+    private static final int HEIGHT = 600;
+    private JInternalFrame controlPanel;
     private BakedGood bakedGood;
-    private ArrayList<BakedGood> mostBought;
-    private Scanner input;
-    private JsonReader jsonReader;
+    private ListofBakedGoods menu;
+    private ArrayList<BakedGood> bakedGoods;
     private JsonWriter jsonWriter;
+    private JsonReader jsonReader;
+    private JPanel panel;
 
-    // EFFECTS: runs the application
+    /*
+     * EFFECTS: Initializes all the Componets of the Jframe,
+     * and customizes the look of the window
+     */
 
     public BakingAnalyticsApp() throws FileNotFoundException, NegativeNumberException {
-        boolean keepGoing = true;
-        String command = null;
 
-        init();
-        System.out.println("Welcome to the BakingAnalytics app!");
-
-        while (keepGoing) {
-            displayMenu();
-            command = input.next();
-            command = command.toLowerCase();
-
-            if (command.equals("q")) {
-                System.out.println("Do you wish to save your work?(yes / no)");
-                String name = this.input.next();
-
-                if (name.equals("yes")) {
-                    saveWork();
-                }
-
-                keepGoing = false;
-            } else {
-                processCommand(command);
-            }
-        }
-
-        System.out.println("\nGoodbye!");
-    }
-
-    // MODIFIES: this
-    // EFFECTS: processes user's command
-
-    private void processCommand(String command) throws NegativeNumberException {
-        if (command.equals("a")) {
-            doAddBakedGood();
-        } else if (command.equals("r")) {
-            doRemoveBakedGood();
-        } else if (command.equals("p")) {
-            doMostBoughtGood();
-        } else if (command.equals("m")) {
-            doMenu();
-        } else if (command.equals("v")) {
-            doVeganOptions();
-        } else if (command.equals("g")) {
-            doGlutenFreeOptions();
-        } else if (command.equals("w")) {
-            doRegularOptions();
-        } else if (command.equals("d")) {
-            modifyDietaryClassification();
-        } else if (command.equals("s")) {
-            setDailySalesVolume();
-        } else if (command.equals("sv")) {
-            saveWork();
-        } else if (command.equals("l")) {
-            loadWork();
-        } else {
-            System.out.println("Selection not valid...");
-        }
-    }
-
-    private void saveWork() {
-        try {
-            jsonWriter.open();
-            jsonWriter.write(menu);
-            jsonWriter.close();
-            System.out.println("Saved " + menu.getName() + " to " + JSON_STORE);
-        } catch (FileNotFoundException e) {
-            System.out.println("Unable to write to file: " + JSON_STORE);
-        }
-    }
-
-    private void loadWork() throws NegativeNumberException {
-        try {
-            menu = jsonReader.read();
-            System.out.println("Loaded " + menu.getName() + " from " + JSON_STORE);
-        } catch (IOException e) {
-            System.out.println("Unable to read from file: " + JSON_STORE);
-        }
-    }
-
-    // MODIFIES: this
-    // EFFECTS: initializes accounts
-    private void init() {
         menu = new ListofBakedGoods("My Bakery");
-        glutenFreeOptions = new ArrayList<>();
-        veganOptions = new ArrayList<>();
-        regularOptions = new ArrayList<>();
-        mostBought = new ArrayList<>();
-        input = new Scanner(System.in);
-        input.useDelimiter("\r?\n|\r");
+        panel = new JPanel();
+
+        controlPanel = new JInternalFrame("Control Panel", true, false, false, false);
         jsonWriter = new JsonWriter(JSON_STORE);
         jsonReader = new JsonReader(JSON_STORE);
 
-    }
+        customizePanel(panel);
+        customizeControlPanel();
+        initializeComponents();
+        panel.add(controlPanel, BorderLayout.NORTH);
 
-    // EFFECTS: displays menu of options to user
-    private void displayMenu() {
-        System.out.println("\nSelect from:");
-        System.out.println("\ta -> add");
-        System.out.println("\tr -> remove");
-        System.out.println("\tm -> menu");
-        System.out.println("\tp -> popular items");
-        System.out.println("\tg -> gluten free options");
-        System.out.println("\tv -> vegan options");
-        System.out.println("\tw -> wheat Based options");
-        System.out.println("\td -> set dietary classification");
-        System.out.println("\ts -> set daily sales volume");
-        System.out.println("\tq -> quit");
-        System.out.println("\tsv -> save work room to file");
-        System.out.println("\tl -> load work room from file");
-    }
+        addWindowListener(new WindowAdapter() {
 
-    /*
-     * REQUIRES: baked goos name should be more that one string long,
-     * and price > 0
-     * MODIFIES ; listofBakedGoods
-     * EFFECTS: adds baked Goods into list of Baked Goods
-     * 
-     */
-    private void doAddBakedGood() {
-        System.out.println("Please enter name of baked good:");
-        String name = this.input.next();
-        if (name.length() <= 1) {
-            System.out.println("Name should more than I charachter Long");
-        }
+            @Override
+            public void windowClosing(WindowEvent e) {
+                EventLog el = EventLog.getInstance();
 
-        System.out.println("\nPlease enter the price of baked good:");
-        double price = this.input.nextDouble();
+                for (Event next : el) {
+                    System.out.println(next.toString() + "\n\n");
+                }
 
-        if (price < 0) {
-            System.out.println("Price cannot be a negative number");
-        } else {
-            bakedGood = new BakedGood(name, price);
-            menu.addBakedGood(bakedGood);
+                System.exit(0);
+            }
+        });
 
-            System.out.println("\n Bakedgood name: " + name + ", Price: " + price + " successfully added!");
-        }
     }
 
     /*
-     * EFFECTS: removes given baked good from list of baked goods
+     * EFFECTS: Customizes the control panel
+     */
+    private void customizeControlPanel() {
+        controlPanel.setLayout(new FlowLayout());
+        controlPanel.pack();
+        controlPanel.setVisible(true);
+    }
+
+    /*
+     * EFFECTS: Customizes the Main panel
      * 
      */
-    private void doRemoveBakedGood() {
-        System.out.println("Please enter name of baked good you wish to remove");
-        String name = this.input.next();
+    private void customizePanel(JPanel panel) {
+        panel.setBackground(Color.MAGENTA);
+        panel.setLayout(new BorderLayout());
+        setContentPane(panel);
+        setTitle("Baking Analytics");
+        setDefaultCloseOperation(JFrame.DO_NOTHING_ON_CLOSE);
+        setSize(WIDTH, HEIGHT);
+        setLocationRelativeTo(null);
+        setVisible(true);
 
-        BakedGood bakedGoodToBeRemoved = null;
-        bakedGoods = menu.getListOfBakedGoods();
+    }
 
-        for (BakedGood bakedGood : bakedGoods) {
-            if (bakedGood.getName().equals(name)) {
-                bakedGoodToBeRemoved = bakedGood;
-                break;
+    /*
+     * EFFECTS: Adds components(panels, buttons) to main Panel
+     */
+    private void initializeComponents() {
+
+        addButtonPanel();
+        addMenu();
+
+    }
+
+    /*
+     * EFFECTS: Creates a new Panel with buttons and
+     * Adds the new panel to the Control Panel
+     */
+    private void addButtonPanel() {
+        JPanel buttonPanel = new JPanel();
+        buttonPanel.setLayout(new FlowLayout(FlowLayout.LEADING, 10, 5));
+        buttonPanel.setBackground(Color.MAGENTA);
+        buttonPanel.add(new JButton(new AddAction()));
+        buttonPanel.add(new JButton(new RemoveAction()));
+        buttonPanel.add(new JButton(new MenuAction()));
+        buttonPanel.add(new JButton(new PopularItemsAction()));
+        controlPanel.add(buttonPanel, BorderLayout.CENTER);
+
+    }
+
+    /**
+     * EFFECTS: Adds Menus to Menu Bar
+     */
+    private void addMenu() {
+        JMenuBar menuBar = new JMenuBar();
+        getDietaryMenu(menuBar);
+        getEditMenu(menuBar);
+        getSaveMenu(menuBar);
+        setJMenuBar(menuBar);
+    }
+
+    /*
+     * EFFECTS: Sets up Save Menu with Save and Load Option
+     */
+    private void getSaveMenu(JMenuBar menuBar) {
+        JMenu saveMenu = new JMenu("Save/Load");
+        saveMenu.setMnemonic('S');
+        addMenuItem(saveMenu, new SaveAction(), KeyStroke.getKeyStroke("control S"));
+        addMenuItem(saveMenu, new LoadAction(), KeyStroke.getKeyStroke("control L"));
+        menuBar.add(saveMenu);
+    }
+
+    /*
+     * EFFECTS: Sets up Edit menu with edit sales and Dietary class option
+     */
+    private JMenu getEditMenu(JMenuBar menuBar) {
+        JMenu editMenu = new JMenu("Edit");
+        editMenu.setMnemonic('E');
+        addMenuItem(editMenu, new SetDailySalesAction(), KeyStroke.getKeyStroke("control S"));
+        addMenuItem(editMenu, new SetDietaryClassificationAction(), KeyStroke.getKeyStroke("control D"));
+        menuBar.add(editMenu);
+        return editMenu;
+    }
+    /*
+     * EFFECTS: Sets up Edit menu with options to view vegan, gluten free and Wheat
+     * based menus
+     */
+
+    private void getDietaryMenu(JMenuBar menuBar) {
+        JMenu dietaryMenu = new JMenu("Menu");
+        dietaryMenu.setMnemonic('M');
+
+        addMenuItem(dietaryMenu, new VeganAction(),
+                KeyStroke.getKeyStroke("control V"));
+        menuBar.add(dietaryMenu);
+
+        addMenuItem(dietaryMenu, new GlutenFreeAction(),
+                KeyStroke.getKeyStroke("control G"));
+        menuBar.add(dietaryMenu);
+
+        addMenuItem(dietaryMenu, new RegularAction(),
+                KeyStroke.getKeyStroke("control R"));
+        menuBar.add(dietaryMenu);
+    }
+
+    /*
+     * Represents action to be taken when user wants to load previous data
+     * 
+     */
+
+    private class LoadAction extends AbstractAction {
+
+        LoadAction() {
+
+            super("Load");
+
+        }
+        // EFFECTS:Loads work to file
+
+        @Override
+        public void actionPerformed(ActionEvent ex) {
+            try {
+                menu = jsonReader.read();
+                System.out.println("Loaded " + menu.getName() + " from " + JSON_STORE);
+            } catch (IOException | NegativeNumberException e) {
+                System.out.println("Unable to read from file: " + JSON_STORE);
+            }
+
+            successfullMessage();
+
+        }
+    }
+
+    /*
+     * Represents action to be taken when user wants to save their work
+     * 
+     */
+
+    private class SaveAction extends AbstractAction {
+
+        SaveAction() {
+
+            super("Save");
+
+        }
+
+        /*
+         * MODIFIES : JSON_STORE
+         * EFFECTS: Saves work to file
+         * 
+         */
+        @Override
+        public void actionPerformed(ActionEvent ex) {
+
+            try {
+                jsonWriter.open();
+                jsonWriter.write(menu);
+                jsonWriter.close();
+                System.out.println("Saved " + menu.getName() + " to " + JSON_STORE);
+            } catch (FileNotFoundException e) {
+                System.out.println("Unable to write to file: " + JSON_STORE);
+            }
+            successfullMessage();
+        }
+    }
+
+    /*
+     * Represents action to be taken when user wants to add a new Baked Good to Menu
+     * 
+     */
+    private class AddAction extends AbstractAction {
+
+        AddAction() {
+
+            putValue(NAME, "Add Baked Good");
+            putValue(SMALL_ICON, new ImageIcon("src\\Bakery Logo.jpg"));
+            putValue(SHORT_DESCRIPTION, "Add an item");
+
+        }
+
+        /*
+         * EFFECTS: adds given baked good to list of baked goods
+         * : outputs an error message if price is a negative number
+         * and when the length baked good name is less than 2
+         * 
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            String bakedGoodName = getBakedGoodName();
+            if (bakedGoodName != null && bakedGoodName.length() > 1) {
+                String input = getBakedGoodPrice();
+
+                if (input != null) {
+
+                    try {
+                        double bakedGoodPrice = Double.parseDouble(input);
+                        if (bakedGoodPrice > 0) {
+                            bakedGood = new BakedGood(bakedGoodName, bakedGoodPrice);
+                            menu.addBakedGood(bakedGood);
+                            successfullMessage();
+                            return;
+                        }
+                    } catch (NumberFormatException ex) {
+                        errorMessage();
+                        return;
+                    }
+                }
+            }
+            errorMessage();
+        }
+
+        // EFFECTS : Recieves input from user
+
+        private String getBakedGoodPrice() {
+            return JOptionPane.showInputDialog(null,
+                    "Enter Price of Baked Good",
+                    "Price",
+                    JOptionPane.QUESTION_MESSAGE);
+        }
+
+        // EFFECTS : Recieves input from user
+        private String getBakedGoodName() {
+            return JOptionPane.showInputDialog(null,
+                    "Enter Name of Baked Good",
+                    "Name",
+                    JOptionPane.QUESTION_MESSAGE);
+        }
+    }
+
+    /*
+     * Represets action when user wants to remove new Baked Good from Menu
+     * 
+     */
+    private class RemoveAction extends AbstractAction {
+
+        RemoveAction() {
+            super("Remove");
+        }
+
+        /*
+         * EFFECTS: removes given baked good from list of baked goods
+         * outputs an error message when given baked good is not in menu
+         * 
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
+            String bakedGoodName = getBakedGoodName();
+
+            if (bakedGoodName != null) {
+
+                BakedGood bakedGoodToBeRemoved = null;
+                bakedGoods = menu.getListOfBakedGoods();
+
+                bakedGoodToBeRemoved = findBakedGood(bakedGoodName, bakedGoodToBeRemoved);
+
+                if (bakedGoodToBeRemoved != null) {
+                    menu.removeBakedGood(bakedGoodToBeRemoved);
+                    successfullMessage();
+
+                } else {
+                    notFoundMessage();
+                }
+            } else {
+                errorMessage();
+            }
+
+        }
+
+        public BakedGood findBakedGood(String bakedGoodName, BakedGood bakedGoodToBeRemoved) {
+            for (BakedGood bakedGood : bakedGoods) {
+                if (bakedGood.getName().equals(bakedGoodName)) {
+                    bakedGoodToBeRemoved = bakedGood;
+                    break;
+                }
+            }
+            return bakedGoodToBeRemoved;
+        }
+
+        private String getBakedGoodName() {
+            return JOptionPane.showInputDialog(null,
+                    "Enter Name of Baked Good you Wish to Remove",
+                    "Name",
+                    JOptionPane.QUESTION_MESSAGE);
+        }
+    }
+
+    /*
+     * Represents the action taken when user wants to view entire Menu
+     * 
+     */
+    private class MenuAction extends AbstractAction {
+
+        MenuAction() {
+
+            super("View Menu");
+
+        }
+
+        /*
+         * EFFECTS; displays menu of entire menu to screen
+         * 
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            MenuUI m;
+            m = new MenuUI(BakingAnalyticsApp.this);
+            panel.add((MenuUI) m);
+            ArrayList<BakedGood> listOfBakedGoods = menu.getListOfBakedGoods();
+            m.printLog(listOfBakedGoods);
+        }
+    }
+
+    /*
+     * Represents action to be taken when user wants to view the popular Item
+     */
+
+    private class PopularItemsAction extends AbstractAction {
+
+        PopularItemsAction() {
+            super("Popular Items");
+
+        }
+
+        /*
+         * 
+         * EFFECTS; produces most bought items bought in a day
+         * 
+         */
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
+            ArrayList<BakedGood> mostBought = menu.getMostBoughtBakedGood();
+            for (BakedGood bakedGood : mostBought) {
+                JOptionPane.showMessageDialog(null, "Name: " + bakedGood.getName() + ", Price: "
+                        + bakedGood.getPrice() + " Sales: " + bakedGood.getDailySalesVolume(), "Information",
+                        JOptionPane.INFORMATION_MESSAGE);
+            }
+
+        }
+
+    }
+
+    /*
+     * Represents action to be taken when user wants to view the vegan options in
+     * the menu
+     */
+    private class VeganAction extends AbstractAction {
+        VeganAction() {
+
+            super("Vegan Options");
+        }
+
+        // EFFECTS: display's menu of vegan options to screen
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            MenuUI v;
+            v = new MenuUI(BakingAnalyticsApp.this);
+            panel.add((MenuUI) v);
+            ArrayList<BakedGood> veganOptions = menu.getListOfVegan();
+            v.printLog(veganOptions);
+        }
+
+    }
+
+    /*
+     * Represents action to be taken when user wants to view Gluten free options in
+     * the menu
+     */
+    private class GlutenFreeAction extends AbstractAction {
+
+        GlutenFreeAction() {
+
+            super("GlutenFree Options");
+        }
+
+        // EFFECTS: display's menu of Gluten Free options to screen
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            MenuUI g;
+            g = new MenuUI(BakingAnalyticsApp.this);
+            panel.add((MenuUI) g);
+            ArrayList<BakedGood> glutenFreeOptions = menu.getListOfGlutenFree();
+            g.printLog(glutenFreeOptions);
+
+        }
+
+    }
+
+    /*
+     * Represents action to be taken when user wants to view Wheat Based options in
+     * the menu
+     */
+
+    private class RegularAction extends AbstractAction {
+
+        RegularAction() {
+            super("Wheat-Based Options");
+        }
+
+        // EFFECTS: display's menu of wheat Based options to screen
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            MenuUI w;
+            w = new MenuUI(BakingAnalyticsApp.this);
+            panel.add((MenuUI) w);
+            ArrayList<BakedGood> wheatBakedGoods = menu.getListOfRegular();
+            w.printLog(wheatBakedGoods);
+
+        }
+    }
+
+    /*
+     * Represents action to be taken when user wants to set Daily Saled Volume of a
+     * particular Baked Good.
+     */
+
+    private class SetDailySalesAction extends AbstractAction {
+
+        SetDailySalesAction() {
+            super("Daily Sales");
+        }
+
+        /*
+         * EFFECTS: Finds names of baked goos in the list of bake goods and sets the
+         * daily sales Volume.
+         * if the name is not found an error message is outputted
+         * 
+         */
+
+        @Override
+        public void actionPerformed(ActionEvent e) {
+
+            String bakedGoodName = getBakedGoodName();
+
+            if (bakedGoodName != null) {
+                BakedGood bakedGoodToSetDailySales = null;
+                bakedGoods = menu.getListOfBakedGoods();
+
+                bakedGoodToSetDailySales = findBakedGood(bakedGoodName, bakedGoodToSetDailySales);
+
+                if (bakedGoodToSetDailySales != null) {
+
+                    String input = getInput(bakedGoodName);
+
+                    if (input != null) {
+                        setDailySales(bakedGoodToSetDailySales, input);
+
+                    }
+
+                }
+            } else {
+                errorMessage();
             }
         }
 
-        if (bakedGoodToBeRemoved != null) {
-            menu.removeBakedGood(bakedGoodToBeRemoved);
-            System.out.println("\n Baked good " + name + " has been successfully removed");
-        } else {
-            System.out.println("\n BakedGood with the name" + name + " not fount");
-        }
-    }
+        private void setDailySales(BakedGood bakedGoodToSetDailySales, String input) {
+            int dailySalesVolume = Integer.parseInt(input);
 
-    /*
-     * EFFECTS; produces most bought items bought in a day
-     * 
-     */
-    private void doMostBoughtGood() {
-        mostBought = menu.getMostBoughtBakedGood();
-        for (BakedGood bakedGood : mostBought) {
-            System.out.println("Name: " + bakedGood.getName() + ", Price: " + bakedGood.getPrice());
+            try {
+                bakedGoodToSetDailySales.setDailySalesVolume(dailySalesVolume);
+                successfullMessage();
+                return;
 
-        }
-    }
-
-    // EFFECTS: prints lists of bakedGoods(name and price)
-
-    private void doMenu() {
-        bakedGoods = menu.getListOfBakedGoods();
-        for (BakedGood bakedGood : bakedGoods) {
-            System.out.println("Name: " + bakedGood.getName() + ", Price: " + bakedGood.getPrice());
-        }
-
-    }
-
-    // EFFECTS: prints lists of vegan options
-    private void doVeganOptions() {
-        veganOptions = menu.getListOfVegan();
-
-        for (BakedGood bakedGood : veganOptions) {
-            System.out.println("Name: " + bakedGood.getName() + ", Price: " + bakedGood.getPrice());
-
-        }
-
-    }
-
-    // EFFECTS: prints lists of glutenFree options
-    private void doGlutenFreeOptions() {
-        glutenFreeOptions = menu.getListOfGlutenFree();
-
-        for (BakedGood bakedGood : glutenFreeOptions) {
-            System.out.println("Name: " + bakedGood.getName() + ", Price: " + bakedGood.getPrice());
-        }
-
-    }
-
-    private void doRegularOptions() {
-        regularOptions = menu.getListOfRegular();
-
-        for (BakedGood bakedGood : regularOptions) {
-            System.out.println("Name: " + bakedGood.getName() + ", Price:" + bakedGood.getPrice());
-        }
-
-    }
-
-    // EFFECTS: Finds name of baked good in the list and modifies the baked goods
-    // Dietary Classification
-    // if the name is not found an error message is outputted
-    private void modifyDietaryClassification() {
-        System.out.println("Please enter name of baked good you wish to modify");
-        String name = this.input.next();
-
-        BakedGood bakedGoodtoModify = null;
-        bakedGoods = menu.getListOfBakedGoods();
-
-        for (BakedGood bakedGood : bakedGoods) {
-            if (bakedGood.getName().equals(name)) {
-                bakedGoodtoModify = bakedGood;
-                System.out.println("\nPlease enter one of Wheat Based, Vegan or Gluten Free:");
-                String classification = this.input.next();
-                bakedGoodtoModify.setDietaryClassification(classification);
-                System.out.println("\n Dietary Classification " + bakedGoodtoModify.getName() + " was modified to "
-                        + classification);
+            } catch (NegativeNumberException ex) {
+                errorMessage();
                 return;
             }
         }
-        System.out.println("\n No baked Good with the name " + name + " found");
+
+        private String getInput(String bakedGoodName) {
+            return JOptionPane.showInputDialog(null,
+                    "Enter the Number of Sales of " + bakedGoodName + " today:",
+                    "Daily Sales",
+                    JOptionPane.QUESTION_MESSAGE);
+        }
+
+        private BakedGood findBakedGood(String bakedGoodName, BakedGood bakedGoodToSetDailySales) {
+            for (BakedGood bakedGood : bakedGoods) {
+                if (bakedGood.getName().equals(bakedGoodName)) {
+                    bakedGoodToSetDailySales = bakedGood;
+                }
+            }
+            return bakedGoodToSetDailySales;
+        }
+
+        private String getBakedGoodName() {
+            return JOptionPane.showInputDialog(null,
+                    "Enter Name of Baked Good you Wish to Set the Daily Sales Volume",
+                    "Name",
+                    JOptionPane.QUESTION_MESSAGE);
+        }
+
     }
 
     /*
-     * EFFECTS: Finds names of baked goos in the list of bake goods and sets the
-     * daily sales Volume.
-     * if the name is not found an error message is outputted
-     * 
+     * Represents action to be taken when user wants to set the Dietary
+     * Classification of a particular Baked Good.
+     * (either Wheat Based, Vegan or GlutenFree)
      */
-    private void setDailySalesVolume() {
+    private class SetDietaryClassificationAction extends AbstractAction {
 
-        System.out.println("Please enter name of baked good for which you wish to set the daily sales volume");
-        String name = this.input.next();
+        SetDietaryClassificationAction() {
+            super("Dietary Class");
+        }
 
-        BakedGood bakedGoodToSetDailySales = null;
-        bakedGoods = menu.getListOfBakedGoods();
+        // EFFECTS: Sets Baked Good Dietary Class to one ofWheat Based, Vegan or
+        // GlutenFree)
+        // if the name is not found an error message is outputted
+        @Override
+        public void actionPerformed(ActionEvent e) {
+            String bakedGoodName = getBakedGoodName();
 
-        for (BakedGood bakedGood : bakedGoods) {
-            if (bakedGood.getName().equals(name)) {
-                bakedGoodToSetDailySales = bakedGood;
+            if (bakedGoodName != null) {
+                BakedGood bakedGoodtoModify = null;
+                bakedGoods = menu.getListOfBakedGoods();
+                bakedGoodtoModify = findBakedGood(bakedGoodName, bakedGoodtoModify);
 
-                System.out.println("\nPlease enter the Number of Sales of " + name + " today:");
-                int dailySalesVolume = this.input.nextInt();
-
-                try {
-                    bakedGoodToSetDailySales.setDailySalesVolume(dailySalesVolume);
-                    System.out.println("\n Daily Sales Volume for " + name + " has been set to " + dailySalesVolume);
-                    return;
-                } catch (NegativeNumberException e) {
-                    System.out.println("Daily Sales cannot be less than 0");
+                if (bakedGoodtoModify != null) {
+                    setClassification(bakedGoodtoModify);
                     return;
                 }
 
+            } else {
+                errorMessage();
             }
         }
-        System.out.println("\n No baked Good with the name " + name + " found");
+
+        private void setClassification(BakedGood bakedGoodtoModify) {
+            String classification = getClassification();
+            bakedGoodtoModify.setDietaryClassification(classification);
+            successfullMessage();
+        }
+
+        private BakedGood findBakedGood(String bakedGoodName, BakedGood bakedGoodtoModify) {
+            for (BakedGood bakedGood : bakedGoods) {
+                if (bakedGood.getName().equals(bakedGoodName)) {
+                    bakedGoodtoModify = bakedGood;
+                }
+            }
+            return bakedGoodtoModify;
+        }
+
+        private String getClassification() {
+            return JOptionPane.showInputDialog(null,
+                    "Please enter one of Wheat Based, Vegan or Gluten Free::",
+                    "Dietary Class",
+                    JOptionPane.QUESTION_MESSAGE);
+        }
+
+        private String getBakedGoodName() {
+            return JOptionPane.showInputDialog(null,
+                    "Please enter name of baked good you wish to modify",
+                    "Name",
+                    JOptionPane.QUESTION_MESSAGE);
+        }
+
     }
 
+    /**
+     * Adds an item with given handler to the given menu
+     * 
+     * @param theMenu     menu to which new item is added
+     * @param action      handler for new menu item
+     * @param accelerator keystroke accelerator for this menu item
+     */
+    private void addMenuItem(JMenu theMenu, AbstractAction action, KeyStroke accelerator) {
+        JMenuItem menuItem = new JMenuItem(action);
+        menuItem.setMnemonic(menuItem.getText().charAt(0));
+        menuItem.setAccelerator(accelerator);
+        theMenu.add(menuItem);
+    }
+
+    // EFFECTS: Prints Error Message to Screen
+
+    private void errorMessage() {
+
+        JOptionPane.showMessageDialog(null, "Invalid input. Please try again",
+                "Input Error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    // EFFECTS: Prints Sucess Message to Screen
+    private void successfullMessage() {
+
+        JOptionPane.showMessageDialog(null, " Action Successful", "Information", JOptionPane.INFORMATION_MESSAGE);
+    }
+
+    // EFFECTS: Prints Baked Good Not Found Message to Screen
+
+    private void notFoundMessage() {
+        JOptionPane.showMessageDialog(null, " BakedGood with the Name Provided Not Found",
+                "Input Error", JOptionPane.ERROR_MESSAGE);
+    }
+
+    // EFFECTS: runs the application
+    public static void main(String[] args) throws Exception {
+
+        try {
+            for (LookAndFeelInfo info : UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    UIManager.setLookAndFeel(info.getClassName());
+                    break;
+                }
+            }
+            new BakingAnalyticsApp();
+
+        } catch (Exception e) {
+            System.out.println("Unable to run application: file not found");
+        }
+
+    }
 }

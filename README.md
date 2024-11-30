@@ -36,3 +36,33 @@ With five years in operation, Wildflour Café has developed a solid grasp of its
 5. As a user, I want to be able to view a list of baked goods based on dietary preferences in the bakery.
 6. As a user, When I quit I want to be reminded to save my baking business analysis and have the option to do so or not
 7. As a user, when I start my application I want to be given the option to load my business analysis from file.
+
+# Instructions for End User
+
+- You can generate the first required action related to the user story "adding multiple Baked Goods to a List" by clicking on the add Baked Good Button
+- You can generate the second required action related to the user story "Viewing multiple Baked Goods in Menu by clicking on the view menu Button
+- You can locate my visual component by running the application as it is on the main window (A picture of a cupcake)
+- You can save the state of my application by going to the menu bar and clicking on the option (Save/load), and from the drop down menu , choose save
+- You can reload the state of my application by going to the menu bar and clicking on the option (Save/load), and from the drop down menu , choose load
+
+# Phase 4: Task 2
+- A sample of the events that occur when the App runs - 
+
+Fri Nov 29 12:42:51 PST 2024
+Added Carrot Cake  to Menu.
+
+
+Fri Nov 29 12:43:02 PST 2024
+Added Lemon Bar to Menu.
+
+
+Fri Nov 29 12:43:21 PST 2024
+Added Cinnamon Bun to Menu.
+
+
+Fri Nov 29 12:43:43 PST 2024
+Added Latte Loaf to Menu.
+
+
+Fri Nov 29 12:43:51 PST 2024
+Removed Latte Loaf from Menu.

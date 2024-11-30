@@ -44,6 +44,7 @@ public class ListofBakedGoods implements Writable {
 
         if (false == listOfBakedGoods.contains(b)) {
             listOfBakedGoods.add(b);
+            EventLog.getInstance().logEvent(new Event("Added " + b.getName() + " to Menu."));
         }
 
     }
@@ -51,6 +52,7 @@ public class ListofBakedGoods implements Writable {
     // EFFECTS: Removes Baked good from listofBaked good
     public void removeBakedGood(BakedGood b) {
         listOfBakedGoods.remove(b);
+        EventLog.getInstance().logEvent(new Event("Removed " + b.getName() + " from Menu."));
     }
 
     /*
@@ -82,8 +84,7 @@ public class ListofBakedGoods implements Writable {
         return mostBought;
     }
 
-    // first elemet = second element - keep both
-    // have an accumulator list
+   
 
     /*
      * EFFECTS : produces list of Gluten Free baked goods,
@@ -152,7 +153,6 @@ public class ListofBakedGoods implements Writable {
         }
 
         return jsonArray;
-       
-
+     
     }
 }
